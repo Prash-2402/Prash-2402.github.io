@@ -34,8 +34,8 @@ export const about = {
   ],
   stats: [
     { n: 11, suffix: '', label: 'Projects shipped' },
-    { n: 16, suffix: '', label: 'Hackathons' },
-    { n: 4, suffix: '', label: 'Podium finishes' },
+    { n: 17, suffix: '', label: 'Hackathons' },
+    { n: 5, suffix: '', label: 'Podium finishes' },
     { n: 3, suffix: '', label: 'Certifications' },
   ],
 }
@@ -284,6 +284,13 @@ export const achievements = [
     cta: 'See UnMask',
   },
   {
+    result: 'Overall Winner',
+    event: 'NextGen Build-a-thon 2026, Chapter 02',
+    detail: 'Team Blazing Comets. Won the AI and Intelligent Systems domain and the overall title at a 24 hour national level hackathon by The Mind Mesh, VVCE Mysuru. Dec 2026.',
+    href: profile.activity,
+    cta: 'See on LinkedIn',
+  },
+  {
     result: '3rd Place',
     event: 'AfterHours 1.0',
     detail: 'Top 4 of 54 inter college teams in a 24 hour hackathon at DBIT Bengaluru. Oct 2026.',
@@ -305,10 +312,9 @@ export const achievements = [
     cta: 'See on LinkedIn',
   },
   {
-    result: '16+',
+    result: '17+',
     event: 'Hackathons participated',
-    detail: 'Competed in 16 plus hackathons across AI, cybersecurity and product, from 24 hour sprints to 8 week programmes. 4 podium finishes so far.',
-    wide: true,
+    detail: 'Competed in 17 plus hackathons across AI, cybersecurity and product, from 24 hour sprints to 8 week programmes. 2 wins and 5 podium finishes so far.',
     href: profile.activity,
     cta: 'See my journey',
   },
