@@ -19,8 +19,6 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/prajwal-s-hangaragi1',
   activity: 'https://www.linkedin.com/in/prajwal-s-hangaragi1/recent-activity/all/',
   resume: `${base}docs/Prajwal_S_Hangaragi_Resume.pdf`,
-  avatar: `${base}docs/resumepic.png`,
-  cutout: `${base}images/prajwal-cutout.webp`,
 }
 
 export const about = {
