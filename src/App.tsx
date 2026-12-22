@@ -1,67 +1,57 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Nav } from './components/Nav'
-import { Hero } from './components/Hero'
+import { Petals } from './components/Art'
 import { PullCord } from './components/PullCord'
-import { About, Contact, Experience, Footer, Recognition, Skills, Work } from './components/Sections'
+import { Contact, Experience, Hero, Projects, Shorts, Skills, Story, Wins } from './components/Scenes'
+import { direct } from './direct'
+import { profile } from './data'
 
 gsap.registerPlugin(ScrollTrigger)
 
-type Theme = 'light' | 'dark'
+const CALM = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-const readTheme = (): Theme =>
-  document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+const stored = () => {
+  try { return localStorage.getItem('night') === '1' } catch { return false }
+}
+
+const links = [['story', 'Story'], ['projects', 'Projects'], ['skills', 'Skills'], ['experience', 'Experience'], ['wins', 'Wins'], ['contact', 'Contact']]
 
 export default function App() {
-  const [theme, setTheme] = useState<Theme>(readTheme)
+  const root = useRef<HTMLDivElement>(null)
+  const [night, setNight] = useState(stored)
 
-  const toggle = () => {
-    const next: Theme = theme === 'light' ? 'dark' : 'light'
-    document.documentElement.setAttribute('data-theme', next)
-    try { localStorage.setItem('theme', next) } catch { /* storage may be blocked */ }
-    setTheme(next)
-    window.dispatchEvent(new Event('lamp-pulled'))
-  }
-
-  // Shared fade up for anything marked .reveal
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('.reveal').forEach(el => {
-        gsap.from(el, {
-          y: 40, opacity: 0, duration: 0.9, ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-        })
-      })
-    })
-    // Layout settles after fonts and images load
-    const refresh = () => ScrollTrigger.refresh()
-    window.addEventListener('load', refresh)
-    document.fonts?.ready.then(refresh)
-    return () => {
-      ctx.revert()
-      window.removeEventListener('load', refresh)
-    }
+    if (CALM) return
+    return direct(root.current!)
   }, [])
 
+  const pull = () => {
+    const next = !night
+    setNight(next)
+    try { localStorage.setItem('night', next ? '1' : '0') } catch { /* storage may be blocked */ }
+  }
+
   return (
-    <div className="min-h-screen">
-      <a href="#about" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-bg">
-        Skip to content
-      </a>
-      <Nav />
-      <PullCord theme={theme} onPull={toggle} />
+    <div ref={root} className={`film ${CALM ? 'calm' : ''} ${night ? 'is-night' : ''}`}>
+      <a href="#story" className="skip">Skip to content</a>
+      <nav className="nav" aria-label="Sections">
+        <a href="#top" className="nav-name">{profile.name}</a>
+        <div className="nav-links">{links.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</div>
+        <a href={profile.resume} target="_blank" rel="noreferrer">Resume</a>
+      </nav>
+      <PullCord night={night} onPull={pull} />
       <main>
         <Hero />
-        <About />
+        <Story />
+        <Projects />
+        <Shorts />
         <Skills />
-        <Work />
         <Experience />
-        <Recognition />
+        <Wins />
         <Contact />
       </main>
-      <Footer />
+      {!CALM && <Petals />}
     </div>
   )
 }
